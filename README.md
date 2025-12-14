@@ -1,23 +1,46 @@
 # Claude Code Power User Setup
 
-This repository contains a proven Claude Code configuration for maximizing productivity with AI-assisted development. This setup has been tested extensively on complex tasks including real-time audio processing, WebSocket implementations, and multi-service integrations.
+A complete framework for AI-assisted development with Claude Code, including specialized agents, MCP server integration, and Cloudflare Workers deployment templates.
+
+This setup has been tested extensively on complex tasks including real-time audio processing, WebSocket implementations, multi-service integrations, and custom MCP server development.
 
 ## What's Included
 
 ```
 claude-code-setup/
-├── README.md              # This file (manual setup instructions)
-├── SETUP_PROMPT.md        # Prompt for Claude to auto-configure
+├── README.md                    # This file
+├── SETUP_PROMPT.md             # Auto-configuration prompt
+├── DEVELOPMENT_FRAMEWORK.md    # Complete development workflow guide
+├── install.sh                  # One-command installation
 ├── config/
-│   └── settings.json      # Global Claude Code settings
-└── agents/
-    ├── architect.md       # System design & planning (Opus)
-    ├── code-reviewer.md   # Code review (Opus)
-    ├── docs-writer.md     # Documentation (Haiku)
-    ├── implementer.md     # Code writing (Sonnet)
-    ├── security-auditor.md # Security review (Opus)
-    └── test-engineer.md   # Test writing (Sonnet)
+│   └── settings.json           # Global Claude Code settings
+├── agents/                     # Specialized AI agents
+│   ├── architect.md           # System design & planning (Opus)
+│   ├── code-reviewer.md       # Code review (Opus)
+│   ├── docs-writer.md         # Documentation (Haiku)
+│   ├── implementer.md         # Code writing (Sonnet)
+│   ├── security-auditor.md    # Security review (Opus)
+│   └── test-engineer.md       # Test writing (Sonnet)
+└── mcp/                        # MCP Server Framework
+    ├── README.md              # MCP setup overview
+    ├── MCP_DEVELOPMENT_GUIDE.md  # Complete MCP dev guide
+    ├── claude.json.template   # MCP configuration template
+    └── cloudflare-workers/    # Cloudflare deployment templates
+        ├── README.md          # Cloudflare Workers guide
+        └── template-basic/    # Basic MCP server template
+            ├── src/index.ts   # TypeScript implementation
+            ├── package.json   # Dependencies
+            ├── wrangler.toml  # Cloudflare config
+            └── README.md      # Template documentation
 ```
+
+## 🚀 New in This Version
+
+- **MCP Server Framework** - Complete setup for Model Context Protocol servers
+- **Cloudflare Workers Support** - Deploy MCP servers to the edge (no local processes)
+- **Development Framework** - Structured workflow for agent-based development
+- **Production-Ready Templates** - TypeScript templates with best practices
+- **Comprehensive Guides** - Step-by-step documentation for all components
 
 ## Quick Start (Automated)
 
@@ -115,36 +138,66 @@ claude
 
 ---
 
-## MCP Servers (Optional but Recommended)
+## MCP Server Integration
 
-MCP (Model Context Protocol) servers give Claude direct access to external systems. Highly recommended for:
+**NEW**: Complete framework for Model Context Protocol servers with Cloudflare Workers support.
 
-- **Jira/Linear** - Ticket management without leaving Claude
-- **GitLab/GitHub** - Create PRs, check pipelines, review code
-- **AWS/GCP/Azure** - Query cloud resources
-- **Slack** - Send messages, check channels
+### Why MCP Servers?
 
-### Setting Up MCP Servers
+MCP servers give Claude direct access to external systems without local processes:
 
-1. Create `~/.mcp.json`:
+- **GitHub** - PRs, issues, CI/CD monitoring (remote, OAuth-based)
+- **Custom APIs** - Stripe, Twilio, your own services
+- **Databases** - Cloudflare D1, KV, Durable Objects
+- **Development Tools** - Filesystem operations, testing frameworks
 
-```json
-{
-  "mcpServers": {
-    "your-server": {
-      "command": "node",
-      "args": ["/path/to/mcp-server/index.js"],
-      "env": {
-        "API_KEY": "your-api-key"
-      }
-    }
-  }
-}
+### Quick Setup - GitHub MCP (Remote)
+
+```bash
+# Copy template configuration
+cp mcp/claude.json.template ~/.claude.json
+
+# Verify connection
+claude mcp get github
+
+# That's it! OAuth handles authentication
 ```
 
-2. Find MCP servers at:
-   - https://github.com/anthropics/mcp-servers
-   - https://github.com/topics/mcp-server
+### Build Your Own MCP Server (Cloudflare Workers)
+
+**Prefer Cloudflare Workers deployment? We've got you covered.**
+
+```bash
+# 1. Navigate to template
+cd mcp/cloudflare-workers/template-basic
+
+# 2. Install dependencies
+npm install
+
+# 3. Test locally
+npm run dev
+
+# 4. Deploy to Cloudflare
+wrangler login
+npm run deploy
+
+# 5. Configure in Claude
+# Add to ~/.claude.json with your Worker URL
+```
+
+**Advantages of Cloudflare Workers:**
+- ✅ No local processes to manage
+- ✅ 99.99% uptime SLA
+- ✅ Global edge deployment (low latency)
+- ✅ Auto-scaling included
+- ✅ Free tier: 100K requests/day
+
+### Resources
+
+- **[mcp/README.md](mcp/README.md)** - MCP setup overview
+- **[mcp/MCP_DEVELOPMENT_GUIDE.md](mcp/MCP_DEVELOPMENT_GUIDE.md)** - Complete development guide
+- **[mcp/cloudflare-workers/README.md](mcp/cloudflare-workers/README.md)** - Cloudflare deployment guide
+- **[mcp/cloudflare-workers/template-basic/](mcp/cloudflare-workers/template-basic/)** - Working TypeScript template
 
 ---
 
@@ -225,6 +278,138 @@ cat ~/.claude/settings.json | python -m json.tool
 
 ---
 
+## Development Framework
+
+This repository includes a complete development workflow framework leveraging specialized agents and MCP servers.
+
+**See [DEVELOPMENT_FRAMEWORK.md](DEVELOPMENT_FRAMEWORK.md) for:**
+- Agent-first development workflow
+- Testing strategies
+- MCP integration patterns
+- Deployment pipelines
+- Best practices and common workflows
+
+**Example Workflow:**
+```bash
+1. @architect "Plan user authentication feature"
+2. @implementer "Implement step 1: JWT token generation"
+3. @test-engineer "Write tests for authentication"
+4. @security-auditor "Audit authentication implementation"
+5. @code-reviewer "Review authentication feature"
+6. "Create PR for authentication" (uses GitHub MCP)
+```
+
+---
+
+## Learning Path
+
+### Beginner (Week 1)
+1. Install agents via `./install.sh`
+2. Learn basic agent usage (`@architect`, `@implementer`)
+3. Set up GitHub MCP server (remote, easy)
+4. Read [DEVELOPMENT_FRAMEWORK.md](DEVELOPMENT_FRAMEWORK.md)
+
+### Intermediate (Week 2-3)
+1. Deploy first Cloudflare Worker MCP server
+2. Use multiple agents in workflow
+3. Integrate custom API via MCP
+4. Read [mcp/MCP_DEVELOPMENT_GUIDE.md](mcp/MCP_DEVELOPMENT_GUIDE.md)
+
+### Advanced (Ongoing)
+1. Build custom MCP servers for your stack
+2. Create project-specific agents
+3. Automate deployment workflows
+4. Contribute back to the community
+
+---
+
+## Project Structure for Your Code
+
+When starting a new project, use this structure:
+
+```
+your-project/
+├── .claude/                    # Project-specific config (optional)
+│   ├── commands/              # Custom slash commands
+│   └── hooks/                 # Project hooks
+├── src/                       # Your application code
+├── tests/                     # Test files
+├── mcp/                       # Your MCP server implementations
+│   └── cloudflare-workers/    # Custom MCP servers
+├── .claude.json              # MCP configuration for this project
+└── README.md
+```
+
+**Copy the MCP templates to get started:**
+```bash
+cp -r /path/to/claude-code-setup/mcp your-project/
+cd your-project/mcp/cloudflare-workers/template-basic
+# Customize for your needs
+```
+
+---
+
+## Examples & Use Cases
+
+### Use Case 1: Full-Stack Development
+- **Architect** plans features
+- **Implementer** writes code
+- **Test Engineer** adds test coverage
+- **GitHub MCP** manages PRs and issues
+- **Custom MCP** integrates with Stripe/Twilio
+
+### Use Case 2: DevOps & Infrastructure
+- **Filesystem MCP** manages configs
+- **Custom MCP** interfaces with AWS/GCP
+- **Security Auditor** reviews infrastructure code
+- **GitHub MCP** monitors CI/CD pipelines
+
+### Use Case 3: API Development
+- **Architect** designs API structure
+- **Implementer** builds endpoints
+- **Custom MCP** (Cloudflare D1) manages database
+- **Test Engineer** writes API tests
+- **Docs Writer** generates API documentation
+
+---
+
+## Contributing
+
+Contributions welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Use the agents to build your feature
+4. Submit a PR with clear description
+
+**Ideas for contributions:**
+- New agent templates
+- Additional MCP server examples
+- Integration guides for popular services
+- VS Code snippets and configurations
+
+---
+
+## Support & Community
+
+- **Issues**: Report bugs or request features via GitHub Issues
+- **Discussions**: Share your setup and workflows
+- **MCP Servers**: Share your custom MCP servers with the community
+
+---
+
 ## License
 
 MIT - Use freely, modify as needed.
+
+---
+
+## Quick Reference
+
+| Resource | Purpose |
+|----------|---------|
+| [DEVELOPMENT_FRAMEWORK.md](DEVELOPMENT_FRAMEWORK.md) | Complete development workflow |
+| [mcp/README.md](mcp/README.md) | MCP setup overview |
+| [mcp/MCP_DEVELOPMENT_GUIDE.md](mcp/MCP_DEVELOPMENT_GUIDE.md) | Build custom MCP servers |
+| [mcp/cloudflare-workers/](mcp/cloudflare-workers/) | Cloudflare deployment templates |
+| [agents/](agents/) | Specialized agent definitions |
+| [install.sh](install.sh) | Automated installation script |

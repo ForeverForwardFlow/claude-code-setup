@@ -1,0 +1,20 @@
+name = "mcp-basic"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+workers_dev = true
+
+# Uncomment to enable KV for caching
+# kv_namespaces = [
+#   { binding = "MCP_CACHE", id = "your_kv_namespace_id" }
+# ]
+
+# Development environment
+[env.development]
+vars = { ENVIRONMENT = "development", LOG_LEVEL = "debug" }
+
+# Production environment
+[env.production]
+vars = { ENVIRONMENT = "production", LOG_LEVEL = "info" }
+routes = [
+  { pattern = "mcp.yourdomain.com/*", zone_name = "yourdomain.com" }
+]
